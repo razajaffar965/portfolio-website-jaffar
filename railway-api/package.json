@@ -1,0 +1,23 @@
+{
+  "name": "jaffar-portfolio-admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test *.test.mjs",
+    "create-admin": "node create-admin.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "^6.16.0",
+    "cloudinary": "^2.6.0",
+    "multer": "^2.0.2",
+    "helmet": "^8.1.0",
+    "express-rate-limit": "^8.0.0",
+    "http-proxy-middleware": "^3.0.5",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.4.0"
+  }
+}
