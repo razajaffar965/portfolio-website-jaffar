@@ -83,6 +83,7 @@ function Index() {
 
   const reducedMotion = useReducedMotion();
 
+  
   useEffect(() => {
     let active = true;
 
@@ -95,10 +96,7 @@ function Index() {
           setSiteContent({
             ...portfolio,
             ...result.content,
-            portraitUrl:
-              result.content.portraitUrl ||
-              portfolio.portraitUrl ||
-              "/profile.jpg",
+            portraitUrl: "/profile.jpg",
           });
         }
       })
@@ -110,7 +108,6 @@ function Index() {
       active = false;
     };
   }, []);
-
   const nameParts = siteContent.name.trim().split(/\s+/);
   const firstName = nameParts[0] || "Jaffar";
   const remainingName = nameParts.slice(1).join(" ");
