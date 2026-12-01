@@ -177,11 +177,10 @@ function Index() {
               <a
                 className="resume-link"
                 href={siteContent.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 download="Jaffar-Raza-Resume.pdf"
               >
-                <Download size={13} /> Download Resume
+                <Download size={13} />
+                Download Resume
               </a>
               <div className="hero-meta">
                 <span>

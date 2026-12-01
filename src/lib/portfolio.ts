@@ -6,7 +6,7 @@ export const portfolio = {
   email: "razajaffar965@gmail.com",
   phone: "+92 347 0717727",
   location: "Satellite Town, Rawalpindi, Pakistan",
-  resumeUrl: resume.url,
+  resumeUrl: '/resume.pdf',
   summary:
     "BSCS student building Android experiences with React Native, exploring Generative AI, and bringing a digital marketing mindset to every project.",
   about:
