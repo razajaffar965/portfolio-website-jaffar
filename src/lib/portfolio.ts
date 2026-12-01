@@ -3,6 +3,7 @@ import resume from "@/assets/resume.asset.json";
 // Single source of content, transcribed from the uploaded CV. No invented links or media.
 export const portfolio = {
   name: "Jaffar Raza",
+  portraitUrl: "/public/profile.jpg",
   email: "razajaffar965@gmail.com",
   phone: "+92 347 0717727",
   location: "Satellite Town, Rawalpindi, Pakistan",

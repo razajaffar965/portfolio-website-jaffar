@@ -195,7 +195,42 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 .expertise-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--background); }
 .expertise-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
 .expertise-inner > span { font-size: 9px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 1.5px; }
-.expertise-item { display: flex; align-items: center; gap: 10px; color: var(--muted-foreground); font-size: 12px; font-weight: 600; }
+
+/* Expertise section hover effects */
+.expertise-item {
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: default;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.expertise-item:hover {
+  color: var(--foreground);
+  transform: translateY(-4px) scale(1.05);
+  border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+  box-shadow:
+    0 0 10px color-mix(in oklch, var(--primary) 25%, transparent),
+    0 0 22px color-mix(in oklch, var(--primary) 13%, transparent);
+}
+
+.expertise-item:hover svg {
+  filter: drop-shadow(0 0 6px var(--primary));
+  color: var(--primary);
+}
+
+@media (hover: none) {
+  .expertise-item:hover {
+    transform: none;
+  }
+}
+
 .expertise-item svg { color: var(--primary); }
 .content-section { padding: 85px 0; border-bottom: 1px solid var(--border); }
 .section-eyebrow { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; color: var(--primary); font-size: 10px; margin-bottom: 15px; text-transform: uppercase; }
@@ -470,4 +505,170 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
   .contact-heading { font-size: 31px; }
   .footer-inner { flex-wrap: wrap; }
   .footer p { order: 3; width: 100%; margin: 0; }
+}
+
+/* Premium card hover effects */
+.project-card,
+.skill-card,
+.experience-card,
+.education-card,
+.info-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+.project-card:hover,
+.skill-card:hover,
+.experience-card:hover,
+.education-card:hover,
+.info-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  border-color: rgba(100, 180, 255, 0.7);
+  box-shadow:
+    0 0 10px rgba(70, 160, 255, 0.25),
+    0 0 25px rgba(70, 160, 255, 0.18),
+    0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   PREMIUM INTERACTIVE HOVER EFFECTS
+========================================= */
+
+/* Smooth transitions */
+.navigation a,
+.hero-actions > *,
+.resume-link,
+.nav-connect,
+.skill-card,
+.project-card,
+.timeline-item,
+.tag,
+.contact-form input,
+.contact-form textarea,
+.contact-form button {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Navigation links */
+.navigation a:hover {
+  color: var(--primary);
+  text-shadow: 0 0 12px color-mix(in oklch, var(--primary) 65%, transparent);
+  transform: translateY(-2px);
+}
+
+/* Navigation contact button */
+.nav-connect:hover {
+  border-color: var(--primary);
+  background: color-mix(in oklch, var(--primary) 10%, var(--background));
+  box-shadow:
+    0 0 10px color-mix(in oklch, var(--primary) 30%, transparent),
+    0 0 22px color-mix(in oklch, var(--primary) 15%, transparent);
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Hero and general action buttons */
+.hero-actions > *:hover,
+.contact-form button:hover {
+  transform: translateY(-3px) scale(1.035);
+  box-shadow:
+    0 0 12px color-mix(in oklch, var(--primary) 40%, transparent),
+    0 0 26px color-mix(in oklch, var(--primary) 22%, transparent);
+}
+
+/* Resume link */
+.resume-link:hover {
+  color: var(--primary);
+  transform: translateX(4px);
+  text-shadow: 0 0 10px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+
+/* Main content cards */
+.project-card:hover,
+.skill-card:hover,
+.timeline-item:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: color-mix(in oklch, var(--primary) 75%, var(--border));
+  box-shadow:
+    0 0 12px color-mix(in oklch, var(--primary) 25%, transparent),
+    0 0 28px color-mix(in oklch, var(--primary) 13%, transparent),
+    0 14px 35px oklch(0.02 0.02 270 / 0.25);
+}
+
+/* Small skill technology boxes */
+.tag {
+  border: 1px solid transparent;
+  cursor: default;
+}
+
+.tag:hover {
+  color: var(--foreground);
+  background: color-mix(in oklch, var(--primary) 13%, var(--secondary));
+  border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+  box-shadow:
+    0 0 8px color-mix(in oklch, var(--primary) 25%, transparent),
+    0 0 16px color-mix(in oklch, var(--primary) 12%, transparent);
+  transform: translateY(-3px) scale(1.06);
+}
+
+/* Contact form fields */
+.contact-form input:hover,
+.contact-form textarea:hover {
+  border-color: color-mix(in oklch, var(--primary) 55%, var(--border));
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 3px color-mix(in oklch, var(--primary) 12%, transparent),
+    0 0 16px color-mix(in oklch, var(--primary) 18%, transparent);
+}
+
+/* Contact form submit button */
+.contact-form button {
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  border-color: var(--primary);
+}
+
+/* Keep hover effects disabled on touch devices */
+@media (hover: none) {
+  .navigation a:hover,
+  .nav-connect:hover,
+  .hero-actions > *:hover,
+  .resume-link:hover,
+  .project-card:hover,
+  .skill-card:hover,
+  .timeline-item:hover,
+  .tag:hover,
+  .contact-form button:hover {
+    transform: none;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .navigation a,
+  .hero-actions > *,
+  .resume-link,
+  .nav-connect,
+  .skill-card,
+  .project-card,
+  .timeline-item,
+  .tag,
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form button {
+    transition: none;
+  }
 }

@@ -18,6 +18,90 @@ function sessionCookie(req) {
 }
 export function createApp({ db, origin, production = true, mediaProvider }) {
   const app = express();
+  app.use(express.json({ limit: "16kb" }));
+
+  // Public contact form endpoint
+  app.post(
+    "/api/contact",
+    rateLimit({
+      windowMs: 15 * 60 * 1000,
+      limit: 5,
+      standardHeaders: true,
+      legacyHeaders: false,
+      message: { error: "Too many messages. Please try again later." },
+    }),
+    async (req, res) => {
+      // Only accept requests from your own website.
+      if (req.headers.origin !== origin) {
+        return res.status(403).json({ error: "Request origin is not allowed." });
+      }
+
+      const parsed = z
+        .object({
+          name: z.string().trim().min(2).max(100),
+          email: z.email().max(254),
+          message: z.string().trim().min(10).max(5000),
+        })
+        .safeParse(req.body);
+
+      if (!parsed.success) {
+        return res.status(400).json({
+          error: "Please enter a valid name, email address, and message.",
+        });
+      }
+
+      const apiKey = process.env.RESEND_API_KEY;
+      const from = process.env.RESEND_FROM_EMAIL;
+      const to = process.env.CONTACT_TO_EMAIL;
+
+      if (!apiKey || !from || !to) {
+        return res.status(503).json({
+          error: "The contact email service is not configured yet.",
+        });
+      }
+
+      const { name, email, message } = parsed.data;
+
+      try {
+        const emailResponse = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from,
+            to: [to],
+            reply_to: email,
+            subject: `Portfolio enquiry from ${name}`,
+            text: `You received a new portfolio enquiry.
+
+Name: ${name}
+Email: ${email}
+
+Message:
+${message}`,
+          }),
+        });
+
+        if (!emailResponse.ok) {
+          const errorDetails = await emailResponse.text();
+          console.error("Resend email error:", errorDetails);
+          return res.status(502).json({
+            error: "Your message could not be sent. Please try again later.",
+          });
+        }
+
+        return res.status(200).json({ success: true });
+      } catch (error) {
+        console.error("Contact email failure:", error.message);
+        return res.status(500).json({
+          error: "Something went wrong while sending your message.",
+        });
+      }
+    },
+  );
+
   app.set("trust proxy", 1);
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(prefix, (_req, res, next) => {
