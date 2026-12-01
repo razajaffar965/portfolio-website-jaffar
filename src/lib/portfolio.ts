@@ -1,18 +1,21 @@
-import resume from "@/assets/resume.asset.json";
 
-// Single source of content, transcribed from the uploaded CV. No invented links or media.
 export const portfolio = {
   name: "Jaffar Raza",
   portraitUrl: "/profile.jpg",
   email: "razajaffar965@gmail.com",
   phone: "+92 347 0717727",
   location: "Satellite Town, Rawalpindi, Pakistan",
-  resumeUrl: '/resume.pdf',
+  resumeUrl: "/resume.pdf",
+
   summary:
     "BSCS student building Android experiences with React Native, exploring Generative AI, and bringing a digital marketing mindset to every project.",
+
   about:
     "I’m a Computer Science student at Pir Mehr Ali Shah Arid Agriculture University, Rawalpindi. My journey brings together hands-on mobile development, MERN Stack skills, and over two years of freelance digital marketing and business development experience.",
-  goal: "Currently building My Recipe Teacher and developing my AI application skills through ASPIRE Pakistan. I’m seeking a part-time role at a software house where I can contribute to real projects while completing my degree.",
+
+  goal:
+    "Currently building My Recipe Teacher and developing my AI application skills through ASPIRE Pakistan. I’m seeking a part-time role at a software house where I can contribute to real projects while completing my degree.",
+
   skills: [
     {
       title: "Development",
@@ -46,14 +49,78 @@ export const portfolio = {
       note: "Technical thinking meets business understanding",
     },
   ],
-  project: {
-    name: "My Recipe Teacher",
-    description:
-      "A recipe teaching mobile app, currently being built for Android using React Native.",
-    technologies: ["React Native", "Android"],
-    status: "In development",
-    platform: "Android",
-  },
+
+  projects: [
+    {
+      name: "My Recipe Teacher",
+      description:
+        "A recipe teaching mobile app built for Android using React Native.",
+      technologies: ["React Native", "Android"],
+      status: "Developed",
+      platform: "Android",
+      imageUrl:
+        "https://static.vecteezy.com/system/resources/previews/047/044/361/non_2x/black-cookbook-icon-with-bookmark-and-crossed-cutlery-vector.jpg",
+    },
+    {
+      name: "MyChat",
+      description:
+        "A real-time chat app with live typing indicators, user profiles, and message seen (read receipts) functionality.",
+      technologies: ["React Native", "Expo"],
+      status: "Developed",
+      platform: "Mobile",
+      imageUrl:
+       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf2DCjISQkZREzDTuhlrUqQp10hEdI244iPTWhB_kFRQ&s",
+    },
+    {
+      name: "Portfolio Website",
+      description:
+        "A personal portfolio website showcasing my information, skills, and projects in one place.",
+      technologies: ["React", "Node.js", "JavaScript", "MongoDB"],
+      status: "Developed",
+      platform: "Web",
+      imageUrl:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpCLsbe68LGYoFLzWXh2uPqxBXoz3WL8lJF5Lnrwq9hGN765tNG8VSHqP9&s=10",
+    },
+    {
+      name: "Weather App",
+      description:
+        "A mobile app that shows real-time weather for locations all over the world using a weather API.",
+      technologies: ["React Native", "Expo", "Weather API"],
+      status: "Developed",
+      platform: "Mobile",
+      imageUrl:
+        "https://static.vecteezy.com/system/resources/previews/041/854/206/non_2x/cloud-with-sun-cartoon-icon-hand-drawn-weather-forecast-logo-illustration-isolated-on-a-white-with-blue-background-free-vector.jpg",
+    },
+    {
+      name: "Zameendost AI",
+      description:
+        "An AI-powered assistant for farmers that provides up-to-date crop rates and a voice assistant to answer questions about crops and suggest ways to improve crop production.",
+      technologies: [
+        "Python",
+        "React Native",
+        "FastAPI",
+        "LLM / OpenAI API",
+        "Speech-to-Text",
+        "Text-to-Speech",
+        "Crop Price API",
+      ],
+      status: "In development",
+      platform: "Mobile",
+      imageUrl:
+        "https://i.pinimg.com/originals/0c/27/21/0c2721817c29d656af203e5c2e696555.jpg",
+    },
+    {
+      name: "Luma",
+      description:
+        "An e-commerce website where products are organized by category, with the ability to buy items and filter by price range.",
+      technologies: ["React", "Node.js", "JavaScript", "MongoDB"],
+      status: "Developed",
+      platform: "Web",
+      imageUrl:
+         "https://cdn.dribbble.com/userupload/17039933/file/original-dbbc84c08bd6b4b49fc97827fa5be468.jpg?resize=752x&vertical=center",
+    },
+  ],
+
   experience: [
     {
       title: "Business Developer (Intern)",
@@ -76,19 +143,26 @@ export const portfolio = {
       ],
     },
   ],
+
   education: [
     {
       title: "BS Computer Science",
-      organization: "Pir Mehr Ali Shah Arid Agriculture University, Rawalpindi",
+      organization:
+        "Pir Mehr Ali Shah Arid Agriculture University, Rawalpindi",
       detail: "Currently in 5th Semester · CGPA: 3.39",
     },
-    { title: "FSc Pre-Medical", organization: "Superior Group of Colleges", detail: "81%" },
+    {
+      title: "FSc Pre-Medical",
+      organization: "Superior Group of Colleges",
+      detail: "81%",
+    },
     {
       title: "Matriculation",
       organization: "Govt Boys High School Kala, D.G. Khan",
       detail: "91%",
     },
   ],
+
   training: {
     title: "Generative AI Training Program",
     organization: "ASPIRE Pakistan (Pak Angels × HEC)",
@@ -96,9 +170,13 @@ export const portfolio = {
     description:
       "A structured 6-week program covering AI foundations, prompt engineering, AI application development, RAG, agentic AI, and business automation. Includes expert sessions, quizzes, and a final hackathon.",
   },
+
   languages: [
     { name: "English", level: "Intermediate" },
     { name: "Urdu", level: "Native" },
     { name: "Punjabi", level: "Intermediate" },
   ],
+
+  projectImageUrl: "",
+  projectVideoUrl: "",
 };

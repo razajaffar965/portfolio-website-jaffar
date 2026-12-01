@@ -27,13 +27,18 @@ export const portfolioSchema = z.object({
   skills: z
     .array(z.object({ title: text, items: z.array(text).max(40), note: text }))
     .max(15),
-  project: z.object({
-    name: text,
-    description: text,
-    technologies: z.array(text).max(40),
-    status: text,
-    platform: text,
-  }),
+  projects: z
+  .array(
+    z.object({
+      name: text,
+      description: text,
+      technologies: z.array(text).max(40),
+      status: text,
+      platform: text,
+      imageUrl: url.default(""),
+    }),
+  )
+  .max(50),
   experience: z
     .array(
       z.object({
